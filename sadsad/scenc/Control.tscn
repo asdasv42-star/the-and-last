@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=2]
+
+[ext_resource path="res://script/Control.gd" type="Script" id=1]
+[ext_resource path="res://sprite/_AttackCombo2hit.png" type="Texture" id=2]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 2 )
+region = Rect2( 120, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 2 )
+region = Rect2( 240, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 2 )
+region = Rect2( 360, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 2 )
+region = Rect2( 480, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 2 )
+region = Rect2( 600, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 2 )
+region = Rect2( 720, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 2 )
+region = Rect2( 840, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 2 )
+region = Rect2( 960, 0, 120, 80 )
+
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 2 )
+region = Rect2( 1080, 0, 120, 80 )
+
+[sub_resource type="SpriteFrames" id=11]
+animations = [ {
+"frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ), SubResource( 4 ), SubResource( 5 ), SubResource( 6 ), SubResource( 7 ), SubResource( 8 ), SubResource( 9 ), SubResource( 10 ) ],
+"loop": true,
+"name": "atack deginer",
+"speed": 5.0
+} ]
+
+[node name="Control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -2.0
+margin_top = -1.0
+margin_right = -2.0
+margin_bottom = -1.0
+script = ExtResource( 1 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+margin_left = 1.0
+margin_top = -16.0
+margin_right = 1025.0
+margin_bottom = 621.0
+
+[node name="Label" type="Label" parent="."]
+anchor_left = 0.482
+anchor_top = 0.165
+anchor_right = 0.771
+anchor_bottom = 0.715
+margin_left = 0.431976
+margin_right = -236.504
+margin_bottom = -264.0
+rect_scale = Vector2( 5, 5 )
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_colors/font_outline_modulate = Color( 1, 1, 1, 1 )
+custom_colors/font_color_shadow = Color( 0.0392157, 0.0196078, 0.0196078, 1 )
+text = "my game"
+
+[node name="start" type="Button" parent="."]
+anchor_left = 0.524
+anchor_top = 0.352
+anchor_right = 0.731
+anchor_bottom = 0.498
+margin_left = 0.42395
+margin_top = 1.79998
+margin_right = 0.455994
+margin_bottom = 0.199985
+text = "start"
+
+[node name="quit" type="Button" parent="."]
+anchor_left = 0.526
+anchor_top = 0.543
+anchor_right = 0.732
+anchor_bottom = 0.677
+margin_left = 0.375977
+margin_top = 0.199975
+margin_right = 0.431946
+margin_bottom = -0.200027
+text = "quit"
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+position = Vector2( 83.375, 143.906 )
+scale = Vector2( 8.51042, 8.97266 )
+frames = SubResource( 11 )
+animation = "atack deginer"
+frame = 6
+
+[connection signal="pressed" from="start" to="." method="_start"]
+[connection signal="pressed" from="quit" to="." method="quit"]
